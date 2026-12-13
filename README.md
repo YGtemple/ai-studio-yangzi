@@ -34,6 +34,10 @@ Each stage reads the previous stage's confirmed output and writes one versioned 
 
 That single rule is what makes the pipeline restartable. If stage 05 goes wrong, reset to the last confirmed `04` and run again.
 
+> **Original usage example by YGtemple**
+>
+> In scene 3, change shot 4 from a wide shot to a close-up of the clock. Show me the revised shot list for approval, then regenerate prompts only for the affected shots.
+
 ## The project template
 
 `project-template/` is the directory skeleton every project starts from:
