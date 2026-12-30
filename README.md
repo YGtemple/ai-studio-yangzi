@@ -1,87 +1,26 @@
-<div align="right">
+# AI 影视创作工作室 · Yangzi
 
-**[English](README.md)** · [简体中文](README.zh-CN.md)
+我把从创意、剧本到资产、分镜和视频提示词的工作方法整理成这套工程包。使用时先确定当前要解决的阶段，再调用对应技能，让一个项目沿着同一套创作约定往前走。
 
-</div>
+## 从这里开始
 
-# ai-studio-yangzi
+| 文件或目录 | 内容 |
+| --- | --- |
+| [00-开始使用.md](00-%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8.md) | 第一次使用：安装、选择入口与开始创作 |
+| [skills/](skills/) | 11 个主 Skill 及分支工作流 |
+| [project-template/](project-template/) | 项目起始模板 |
+| [scripts/install_course.py](scripts/install_course.py) | 跨平台安装脚本 |
+| [scripts/安装课程包.ps1](scripts/%E5%AE%89%E8%A3%85%E8%AF%BE%E7%A8%8B%E5%8C%85.ps1) | Windows 安装入口 |
+| [AGENTS.md](AGENTS.md) | 工作流路由与项目约定 |
 
-Eleven production skills for AI film-making, plus project templates and cross-platform install scripts.
+## 使用方法
 
-<sub>Skills · project template · 8-stage pipeline</sub>
+先读「00-开始使用.md」，按其中的步骤安装到支持 SKILL.md 的本地创作环境。每次说明片长、题材、已有材料和本次要完成的阶段；知识桥按任务需要启用。模板实际使用 00_inbox、00_project、01_story、02_script、03_assets、04_performance、05_shots、06_prompts 等目录，以所选模板为准。
 
----
+## 当前状态
 
-## What this is
+当前工程版本为 V3.3。11 个主 Skill 下有 71 个分支工作流，分支数不代表独立技能数量。生成图片、视频和配音需要另行配置相应工具；剧本与角色一致性等关键节点由我确认后再推进。
 
-A skill bundle for a local AI agent doing film work. Each skill covers one stage of production and can be used alone or chained.
+## 参考与许可
 
-```
-skills/             eleven skills, each one stage of the pipeline
-project-template/   a working project skeleton
-scripts/            install, upgrade, and knowledge-base setup
-课程文档/ 课程图片/   course material (Chinese)
-```
-
-## The eight stages
-
-```
-00 research → 01 story → 02 script → 03 assets
-→ 04 prompts → 05 storyboard → 06 video → 07 assembly
-```
-
-Each stage reads the previous stage's confirmed output and writes one versioned artifact. The rule is that a stage reads only the **confirmed current version** — no reading an earlier draft, no reading a sibling's working notes.
-
-That single rule is what makes the pipeline restartable. If stage 05 goes wrong, reset to the last confirmed `04` and run again.
-
-> **Original usage example by YGtemple**
->
-> In scene 3, change shot 4 from a wide shot to a close-up of the clock. Show me the revised shot list for approval, then regenerate prompts only for the affected shots.
-
-## The project template
-
-`project-template/` is the directory skeleton every project starts from:
-
-```
-00_research/   01_story/   02_script/   03_assets/
-04_prompts/    05_storyboard/   06_video/   07_assembly/
-```
-
-Empty on purpose. The structure carries the convention; the content is per project.
-
-## Scripts
-
-| Script | Purpose |
-|---|---|
-| `新建AI影视项目.ps1` | scaffold a new project from the template |
-| `升级旧电影工程规则.ps1` | bring an older project up to the current rule set |
-| `安装课程包.ps1` | install the course bundle |
-| `install_course.py` | same, cross-platform |
-| `配置本地知识库.ps1` | point the agent at a local knowledge base |
-| `更新本地知识库.ps1` | refresh it |
-
-The upgrade script exists because the rules change. Rather than leaving old projects silently out of date, it migrates them and reports what changed.
-
-## Notes on scope
-
-The skills assume you supply the models; nothing here calls a hosted API. Research, script and storyboard work is text. Asset and video stages hand off to whatever generator you have configured.
-
-A worked example of all eight stages in practice — with a real film's artifacts — is in [ai-film-production](https://github.com/YGtemple/ai-film-production) and [ai-drama-master-suite](https://github.com/YGtemple/ai-drama-master-suite).
-
-## Install
-
-```powershell
-.\scripts\安装课程包.ps1
-```
-
-Or with Python:
-
-```bash
-python scripts/install_course.py
-```
-
-Getting started is documented in `00-开始使用.md`.
-
-## License
-
-MIT
+具体参考资料保留在各技能的 references 与案例文件中；引用时请连同该处出处一起保留。
