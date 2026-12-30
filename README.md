@@ -15,12 +15,24 @@
 
 ## 使用方法
 
-先读「00-开始使用.md」，按其中的步骤安装到支持 SKILL.md 的本地创作环境。每次说明片长、题材、已有材料和本次要完成的阶段；知识桥按任务需要启用。模板实际使用 00_inbox、00_project、01_story、02_script、03_assets、04_performance、05_shots、06_prompts 等目录，以所选模板为准。
+我会把课程包和拍片工程分开放。先看[开始使用](00-开始使用.md)，在仓库根目录按自己的环境选一个入口：
+
+- **Windows**：用 PowerShell 运行 `./scripts/安装课程包.ps1`。
+- **macOS / Linux**：运行 `python3 scripts/install_course.py`。
+- **没有全局技能目录**：让能读取本地文件的工具先读[创作导航](skills/ai-film-router/SKILL.md)，再按当前任务读取对应技能。
+
+### 从一句话开始
+
+比如，我会在新项目里这样写：
+
+> 我要做一部 60 秒的竖屏悬疑短片。一个修表匠收到一块明天才会寄出的表。先帮我写出故事梗概，给两个不同的结尾，等我选定后再写剧本。
+
+我会先用[故事梗概](skills/film-synopsis/SKILL.md)确定人物想要什么、阻力在哪里。如果手里已经有剧本，就把现有稿件交给导航，说明哪些台词要保留、哪些[角色资料](skills/film-characters/SKILL.md)还要补。需要改写时再进入[剧本阶段](skills/film-screenplay/SKILL.md)。
 
 ## 当前状态
 
-当前工程版本为 V3.3。11 个主 Skill 下有 71 个分支工作流，分支数不代表独立技能数量。生成图片、视频和配音需要另行配置相应工具；剧本与角色一致性等关键节点由我确认后再推进。
+V3.3 系列包含 11 个主技能和 71 个分支工作流。最近一次修订见 [V3.3.1 热修说明](V3.3.1-热修说明.md)。生成图片、视频和配音需要另外配置工具。每个阶段我都会先确认稿件，再用它做下一步。
 
 ## 参考与许可
 
-具体参考资料保留在各技能的 references 与案例文件中；引用时请连同该处出处一起保留。
+我把各阶段使用的参考资料和方法来源分别放在对应技能里：[梗概](skills/film-synopsis/references/source.md) · [人物](skills/film-characters/references/source.md) · [剧本](skills/film-screenplay/references/source.md) · [表演](skills/film-acting/references/source.md) · [分镜与视频提示词](skills/film-cinedance/references/source.md)。
